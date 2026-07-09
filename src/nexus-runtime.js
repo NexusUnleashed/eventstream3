@@ -29,6 +29,16 @@
  * React on the page, so the MUI / emotion copies bundled inside this runtime share
  * the same React (and the same emotion instance) as every consumer. Bundling our
  * own React here would create a second copy and break hooks/context/styling.
+ *
+ * ONE FIRST-PARTY PAYLOAD: `theme`. Everything else here is a third-party library,
+ * but the shared nex* visual identity ("Brass & Charcoal") has exactly the same
+ * distribution problem — it was four hand-copied duplicates across nexSys4,
+ * nexBash3, nexGui4 and nexMap4, and had already drifted (nexMap4 was missing the
+ * MuiCssBaseline decision the other three carried). It lives in ./theme, bundles
+ * in here against the SAME MUI instance exposed above, and is published separately
+ * as the `nextheme` package so consumers' dev/test builds resolve identical source
+ * from node_modules while production resolves this global. That is the same
+ * two-path contract MUI itself already has in every nex* repo.
  */
 // Bundled versions below are the RESOLVED installs at the last update, not the
 // caret ranges in package.json — they drift upward on `npm install`. Refresh
@@ -46,6 +56,11 @@ import * as xstate from "xstate";                                // 5.32.2
 import * as zustand from "zustand";                              // 5.0.14
 import * as zod from "zod";                                      // 4.4.3
 
+// First-party. Relative import: bundled from source, and its `@mui/material/styles`
+// import dedupes onto the very same module object as `muiStyles` above — so the
+// theme is provably built by the MUI that every consumer's ThemeProvider uses.
+import * as theme from "./theme/index.js";                       // nextheme 1.0.0
+
 globalThis.nexRuntime = {
   mui,
   muiStyles,
@@ -59,4 +74,13 @@ globalThis.nexRuntime = {
   xstate,
   zustand,
   zod,
+  theme,
 };
+
+// Publish the `--nex-*` custom properties for non-React / global surfaces, after
+// the global is assigned so a DOM failure can never cost us `nexRuntime` itself.
+// Deliberately inert: this writes custom properties only. It does NOT install a
+// CssBaseline or any body-level reset — the runtime loads before every package, so
+// a reset here would restyle the whole Nexus client. See ./theme/nexTheme.js.
+// Idempotent, so a consumer's dev shell may call it again with no ill effect.
+theme.injectNexCssVariables();

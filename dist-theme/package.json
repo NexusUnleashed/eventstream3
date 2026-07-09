@@ -1,0 +1,16 @@
+{
+  "name": "nextheme",
+  "version": "1.0.0",
+  "description": "Shared nex* design tokens and MUI theme (Brass & Charcoal).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@mui/material": ">=9"
+  },
+  "author": "Khaseem",
+  "license": "ISC"
+}

@@ -11,7 +11,8 @@
     "build": "vite build",
     "build:bundle": "vite build --mode bundle",
     "build:runtime": "vite build --mode runtime",
-    "build:dist": "npm run build:bundle && npm run build:runtime",
+    "build:theme": "node scripts/build-theme.mjs",
+    "build:dist": "npm run build:bundle && npm run build:runtime && npm run build:theme",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
