@@ -15,7 +15,8 @@
     "build:dist": "npm run build:bundle && npm run build:runtime && npm run build:theme",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "bench:triggers": "node --no-warnings scripts/bench-native-triggers.mjs"
   },
   "devDependencies": {
     "@dnd-kit/core": "^6.3.1",
